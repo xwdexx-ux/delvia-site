@@ -60,9 +60,9 @@ footer{margin:72px 0 24px;padding:18px 22px;display:flex;justify-content:space-b
 .sub{color:var(--mute);margin:-10px 0 16px}
 .stage{display:grid;grid-template-columns:180px 1fr 160px;grid-auto-flow:row dense;gap:14px;align-items:center;padding:18px;border-radius:24px;border:1px solid rgba(255,176,58,.18);background:linear-gradient(#201638,#59325f 48%,#b4603f 72%,#2a1a24)}
 .menu{grid-column:2;grid-row:1/span 3;padding:14px;background:rgba(24,19,30,.82)}
-.tabs{display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding-bottom:12px;border-bottom:1px solid rgba(255,176,58,.45)}
-.tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);font:600 15px Inter,sans-serif;cursor:pointer;transition:.4s var(--ease)}
-.tabs button.on{color:#ffc86b;border-color:var(--sun)}
+.ptabs{display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding-bottom:12px;border-bottom:1px solid rgba(255,176,58,.45)}
+.ptabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);font:600 15px Inter,sans-serif;cursor:pointer;transition:.4s var(--ease)}
+.ptabs button.on{color:#ffc86b;border-color:var(--sun)}
 .tabs input{flex:1;min-width:110px;padding:6px 11px;border-radius:9px;border:1px solid #fff2;background:#0004;color:var(--text);font:inherit}
 .mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));align-content:start;gap:8px;height:330px;overflow:auto;margin-top:12px}
 .mod{display:flex;justify-content:space-between;align-items:center;gap:8px;height:42px;padding:0 10px 0 13px;border-radius:10px;border:1px solid #ffffff1c;background:#ffffff0c;color:var(--text);font:600 14px Inter,sans-serif;cursor:pointer;animation:in .5s var(--ease)}
@@ -107,7 +107,7 @@ h1,.big span,.stat b{color:var(--text)}
 .hero h1::before{content:attr(data-ghost);position:absolute;z-index:-1;left:50%;top:50%;width:100vw;transform:translate(-50%,-68%);font-size:1.6em;line-height:1;color:transparent;-webkit-text-stroke:1px #ffb03a17}
 .hero p{font-size:17px;color:var(--text)}
 .line{width:100%;max-width:520px;fill:none;stroke:var(--sun);stroke-width:1.3}
-.line path{stroke-dasharray:1;animation:draw 2.2s var(--ease) both}@keyframes draw{from{stroke-dashoffset:1}}
+.line path{stroke-dasharray:1;animation:draw 6s infinite}@keyframes draw{0%{stroke-dashoffset:1;animation-timing-function:cubic-bezier(.22,1,.36,1)}37%,100%{stroke-dashoffset:0}}
 .cta{display:flex;gap:12px;width:100%;max-width:460px}.hero .cta .btn{flex:1;padding:15px 8px}
 .cta .btn.alt{background:#2a1a0c;color:var(--text);border-color:#ffb03a38}
 .stats.glass{margin:0 calc(50% - 50vw);border-radius:0;border-width:1px 0;background:#1a1007;padding:26px 8px;flex-wrap:nowrap;justify-content:center}
@@ -121,6 +121,48 @@ dialog{margin:auto;width:min(340px,92vw);padding:22px;border-radius:18px;border:
 dialog label{display:block;margin-bottom:10px;color:var(--mute);font-size:13px}dialog input{display:block;width:100%;margin-top:4px;padding:11px;border-radius:10px;border:1px solid #ffffff1f;background:#0006;color:var(--text);font:16px Inter,sans-serif}
 dialog .btn,dialog .ghost{width:100%;border:0;margin-top:8px;text-align:center}dialog .btn{color:#1c1005;cursor:pointer;font:600 15px Inter,sans-serif}.msg{color:var(--sun);font-size:13px;margin-top:8px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* плавное окно входа */
+dialog[open]{animation:dlg-open .5s var(--ease)}dialog[open]::backdrop{animation:dlg-fade .4s ease both}
+dialog.closing{animation:dlg-close .25s ease forwards;pointer-events:none}dialog.closing::backdrop{animation:dlg-unfade .25s ease forwards}
+dialog::backdrop{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+dialog .who,dialog .out>*,dialog .in>*,dialog .close{animation:dlg-rise .5s var(--ease) both}
+dialog .out>:nth-child(1),dialog .in>:nth-child(1){animation-delay:.06s}dialog .out>:nth-child(2),dialog .in>:nth-child(2){animation-delay:.11s}
+dialog .out>:nth-child(3){animation-delay:.16s}dialog .out>:nth-child(4){animation-delay:.21s}dialog .close{animation-delay:.25s}
+dialog input{transition:border-color .3s,box-shadow .3s}dialog input:focus{outline:0;border-color:var(--sun);box-shadow:0 0 0 4px #ffb03a2b}
+dialog .btn,dialog .ghost,.login,.lang{transition:transform .25s var(--ease),opacity .25s,background-color .25s}
+dialog .btn:active,dialog .ghost:active,.login:active,.lang:active{transform:scale(.96)}
+dialog button:disabled{opacity:.6}
+dialog .wait::before{content:"";display:inline-block;width:13px;height:13px;margin-right:8px;vertical-align:-2px;border:2px solid;border-right-color:transparent;border-radius:50%;animation:dlg-spin .7s linear infinite}
+.msg.shake{animation:dlg-shake .4s ease}
+@keyframes dlg-open{from{opacity:0;transform:translateY(28px) scale(.92)}}@keyframes dlg-close{to{opacity:0;transform:translateY(18px) scale(.95)}}
+@keyframes dlg-fade{from{opacity:0}}@keyframes dlg-unfade{to{opacity:0}}
+@keyframes dlg-rise{from{opacity:0;transform:translateY(10px)}}@keyframes dlg-spin{to{transform:rotate(1turn)}}
+@keyframes dlg-shake{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+@media(prefers-reduced-motion:reduce){dialog::backdrop{animation:none!important}}
+/* полноэкранный вход */
+dialog{width:100%;height:100%;height:100dvh;max-width:100%;max-height:100%;border:0;border-radius:0;padding:24px;overflow:auto;background:radial-gradient(90% 45% at 50% 55%,#ffb03a12,transparent),#0b0704}
+.panel{display:flex;flex-direction:column;justify-content:center;max-width:380px;min-height:100%;margin:auto;padding:40px 0}
+.x{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:12px;border:1px solid #ffb03a38;background:#2a1a0c;color:var(--text);font-size:16px;cursor:pointer}
+.mark{display:flex;align-items:center;justify-content:center;gap:10px;font:800 24px Unbounded,Inter,sans-serif}.mark em{font-style:normal;color:var(--sun)}
+.tagline{text-align:center;color:var(--mute);margin:8px 0 30px}
+dialog label{margin-bottom:18px;font-size:15px}
+dialog input{margin-top:6px;padding:16px 18px;border-radius:14px;border-color:#ffb03a24;background:radial-gradient(70% 120% at 50% 100%,#ffb03a1c,transparent),#140e09}
+.forgot{margin:8px 0 4px;color:var(--mute)}.link{background:none;border:0;padding:0;font:inherit;color:var(--sun);cursor:pointer}
+dialog .go{display:flex;align-items:center;justify-content:center;gap:9px;padding:16px}.go i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1c1005;color:var(--sun);font:700 12px/1 system-ui}.go.wait i{display:none}
+.switch{text-align:center;color:var(--mute);margin-top:26px}dialog .out>:nth-child(5){animation-delay:.26s}
+dialog .in{text-align:center}.msg{text-align:center;min-height:22px;margin-top:14px}
+.lang{justify-content:center;width:46px;height:36px;padding:0}.lang b{display:none}.lang svg{width:18px;height:18px;border-radius:6px}
+.brand svg,.mark svg{overflow:visible;filter:drop-shadow(0 0 6px #ffb03a80)}
+/* профиль и аватар */
+.login{display:flex;align-items:center;gap:8px}.ln{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.av{position:relative;display:grid;place-items:center;flex:none;overflow:hidden;border-radius:50%;background:var(--c,#ffb03a);color:#1c1005;font:800 16px Unbounded,Inter,sans-serif}
+.av img{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.av img[src]{display:block}.av.has b{visibility:hidden}
+.av.sm{width:26px;height:26px;font-size:12px;box-shadow:0 0 0 2px #1c1005}
+.av.big{width:104px;height:104px;margin:0 auto 10px;font-size:40px;box-shadow:0 0 0 3px #0b0704,0 0 0 5px var(--c,#ffb03a)}
+.file{display:none!important}.avbox{cursor:pointer;margin-bottom:6px!important}.avbox small{display:block;color:var(--sun);font-size:13px}
+dialog .in p{color:var(--mute);margin-bottom:16px}dialog .in label{text-align:left}dialog .in .avbox{text-align:center}dialog .in .lbl{margin-bottom:8px;text-align:left;font-size:15px}
+.colors{display:flex;justify-content:center;gap:12px;margin-bottom:6px}
+.col{width:32px;height:32px;border-radius:50%;border:2px solid transparent;background:var(--c);cursor:pointer;transition:transform .25s var(--ease),border-color .25s}.col.on{border-color:#fff;transform:scale(1.12)}
 </style>
 </head>
 <body>
@@ -131,20 +173,21 @@ dialog .btn,dialog .ghost{width:100%;border:0;margin-top:8px;text-align:center}d
 <path d="M-5 192A210 55 0 0 1 415 192" transform="rotate(-34 205 192)" fill="none" stroke="#fbe6c4" stroke-width="10" opacity=".85"/>
 <circle cx="200" cy="194" r="96" fill="url(#core)"/>
 <path d="M415 192A210 55 0 0 1-5 192" transform="rotate(-34 205 192)" fill="none" stroke="#fff0d2" stroke-width="11" stroke-linecap="round"/>
-<path d="M295 34Q298 60 322 64Q298 68 295 94Q292 68 268 64Q292 60 295 34Z" fill="#fff6dc"/></symbol></svg>
+<path d="M295 34Q298 60 322 64Q298 68 295 94Q292 68 268 64Q292 60 295 34Z" fill="#fff6dc"/><circle cx="144" cy="93" r="7" fill="#ffd45e"><animate attributeName="opacity" values=".15;1;.15" dur="3.1s" begin="-0.8s" repeatCount="indefinite"/><animate attributeName="cy" values="93;85;93" dur="6.2s" begin="-0.8s" repeatCount="indefinite"/></circle><circle cx="307" cy="237" r="10" fill="#ffd45e"><animate attributeName="opacity" values=".15;1;.15" dur="2.2s" begin="-1.1s" repeatCount="indefinite"/><animate attributeName="cy" values="237;229;237" dur="4.4s" begin="-1.1s" repeatCount="indefinite"/></circle><circle cx="247" cy="293" r="7" fill="#ffd45e"><animate attributeName="opacity" values=".15;1;.15" dur="2.9s" begin="-0.2s" repeatCount="indefinite"/><animate attributeName="cy" values="293;285;293" dur="5.8s" begin="-0.2s" repeatCount="indefinite"/></circle><circle cx="91" cy="180" r="6" fill="#ffd45e"><animate attributeName="opacity" values=".15;1;.15" dur="2.5s" begin="-1.3s" repeatCount="indefinite"/><animate attributeName="cy" values="180;172;180" dur="5.0s" begin="-1.3s" repeatCount="indefinite"/></circle></symbol></svg>
 <div class="sky"></div><canvas></canvas>
-<header class="wrap"><nav class="glass"><a class="brand" href="#top" aria-label="Delvia Visuals"><svg width="44" height="40"><use href="#logo"/></svg></a>
+<header class="wrap"><nav class="glass"><a class="brand" href="#top" aria-label="Delvia Visuals"><svg width="50" height="45"><use href="#logo"/></svg></a>
 <a class="home" href="#top" aria-label="Home"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10.5V19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8.5Z"/></svg></a>
-<button class="lang" aria-label="Язык / Language"><svg width="24" height="18" viewBox="0 0 24 18"></svg><b>RU</b></button>
-<button class="login">Войти</button></nav></header>
+<button class="lang" aria-label="Язык / Language"><svg width="18" height="18" viewBox="0 0 24 18" preserveAspectRatio="xMidYMid slice"></svg><b>RU</b></button>
+<button class="login"><span class="av sm" style="display:none"><img alt=""><b></b></span><span class="ln">Войти</span></button></nav><div id="dd" hidden></div></header>
+<div class="wrap" id="page" hidden></div>
 <main class="wrap" id="top">
 <div class="hero">
 <span class="pill">Клиент для Minecraft</span>
 <h1 data-ghost="DELVIA VISUALS">DELVIA<span>VISUALS</span></h1>
-<p>Визуалы, HUD и утилиты в одном клиенте. Настрой игру под себя и смотри на неё по-новому.</p>
+<p>Визуалы, HUD и утилиты в одном визуале. Настрой игру под себя и смотри на неё по-новому.</p>
 <div class="ver">Версии 1.21.4, 1.21.8, 1.21.11</div>
 <svg class="line" viewBox="0 0 360 30" aria-hidden="true"><path pathLength="1" d="M4 20Q120 6 204 3Q214 5 142 24Q140 27 356 9"/></svg>
-<div class="cta"><a class="btn" href="https://share.google/WNawCOmVSBu04nsHv">Получить клиент</a><a class="btn alt" href="#client">Изучить модули</a></div>
+<div class="cta"><a class="btn" href="https://github.com/xwdexx-ux/nebulax-launcherr/releases/download/launcher/Delvia.exe">Получить клиент</a><a class="btn alt" href="#client">Изучить модули</a></div>
 </div>
 <div class="stats glass reveal" id="stats">
 <div class="stat"><b id="online">0</b><span><i class="dot"></i>Онлайн</span></div>
@@ -156,18 +199,22 @@ dialog .btn,dialog .ghost{width:100%;border:0;margin-top:8px;text-align:center}d
 <div class="grid"><article class="card glass reveal"><h3>35 визуалов</h3><p>China Hat, Trails, Target ESP, цветокоррекция, погода и атмосфера.</p></article>
 <article class="card glass reveal"><h3>25 элементов HUD</h3><p>Зелья, кулдауны, кейбинды, инвентарь, компас и цель.</p></article>
 <article class="card glass reveal"><h3>11 утилит</h3><p>Fullbright, Free Look, эмоции, свои звуки и режим стримера.</p></article></div></section>
-<section id="versions"><h2>Скачать</h2><div class="glass wide reveal card"><h3>Delvia Visuals</h3><p>Лаунчер с визуалами, HUD и утилитами.</p><a class="btn full" href="https://share.google/WNawCOmVSBu04nsHv">Скачать</a><dl><div><dt>Minecraft</dt><dd>1.21.4, 1.21.8, 1.21.11</dd></div><div><dt>Система</dt><dd>Windows</dd></div><div><dt>Функций</dt><dd>60+</dd></div></dl></div></section>
+<section id="versions"><h2>Скачать</h2><div class="glass wide reveal card"><h3>Delvia Visuals</h3><p>Лаунчер с визуалами, HUD и утилитами.</p><a class="btn full" href="https://github.com/xwdexx-ux/nebulax-launcherr/releases/download/launcher/Delvia.exe">Скачать</a><dl><div><dt>Minecraft</dt><dd>1.21.4, 1.21.8, 1.21.11</dd></div><div><dt>Система</dt><dd>Windows</dd></div><div><dt>Функций</dt><dd>60+</dd></div></dl></div></section>
 <section id="install"><h2>Установка</h2><div class="grid"><article class="card glass reveal"><h3>1. Скачай лаунчер</h3><p>Нажми «Скачать», файл загрузится сразу.</p></article><article class="card glass reveal"><h3>2. Запусти файл</h3><p>Открой загруженный .exe на Windows.</p></article><article class="card glass reveal"><h3>3. Играй</h3><p>Нажми «Играть», меню в игре открывается правым Shift.</p></article></div></section>
 <section id="news"><h2>Новости</h2><div class="grid"><article class="card glass reveal"><p>12 декабря 2026</p><h3>Новое меню и значок Delvia Visuals</h3><p>Компактный интерфейс и плоский шрифт.</p></article><article class="card glass reveal"><p>12 декабря 2026</p><h3>Target ESP: новые режимы</h3><p>Режимы Circle и Orbit.</p></article></div></section>
-<section id="faq"><h2>FAQ</h2><details class="glass"><summary>Какие версии поддерживаются?</summary><p>Minecraft 1.21.4, 1.21.8 и 1.21.11.</p></details><details class="glass"><summary>Что нужно для запуска?</summary><p>Windows и лаунчер Delvia Visuals.</p></details><details class="glass"><summary>Как установить?</summary><p>Скачай лаунчер, запусти файл и нажми «Играть».</p></details><details class="glass"><summary>Как открыть меню?</summary><p>Нажми правый Shift в игре.</p></details><details class="glass"><summary>Можно ли играть на серверах?</summary><p>Правила у серверов разные. Проверь их перед игрой: часть модулей может быть запрещена.</p></details><details class="glass"><summary>Это официальный продукт Mojang?</summary><p>Нет, Delvia Visuals не связан с Mojang и Microsoft.</p></details></section>
-<footer class="glass"><div><b>Delvia Visuals</b><p>Визуалы, HUD и утилиты для Minecraft.</p></div><div class="links"><a href="#client">Клиент</a><a href="#versions">Скачать</a><a href="#install">Установка</a><a href="#news">Новости</a><a href="#faq">FAQ</a><a href="#top">Наверх</a></div><small>© 2026 Delvia Visuals, delvia.sun. Не связан с Mojang и Microsoft.</small></footer>
+<section id="faq"><h2>FAQ</h2><details class="glass"><summary>Какие версии поддерживаются?</summary><p>Minecraft 1.21.4, 1.21.8 и 1.21.11.</p></details><details class="glass"><summary>Что нужно для запуска?</summary><p>Windows и лаунчер Delvia Visuals.</p></details><details class="glass"><summary>Как установить?</summary><p>Скачай лаунчер, запусти файл и нажми «Играть».</p></details><details class="glass"><summary>Как открыть меню?</summary><p>Нажми правый Shift в игре.</p></details><details class="glass"><summary>Можно ли играть на серверах?</summary><p>Да, можно. Все функции разрешены.</p></details></section>
+<footer class="glass"><div><b>Delvia Visuals</b><p>Визуалы, HUD и утилиты для Minecraft.</p></div><div class="links"><a href="#client">Визуал</a><a href="#versions">Скачать</a><a href="#install">Установка</a><a href="#news">Новости</a><a href="#faq">FAQ</a><a href="#top">Наверх</a></div><small>© 2026 Delvia Visuals, delvia.sun. Не связан с Mojang и Microsoft.</small></footer>
 </main>
 <div class="toast glass" role="status">Открываю загрузку…</div>
-<dialog><h3 class="who">Профиль</h3>
-<div class="out"><label><span>Ник</span><input name="nick" maxlength="16" autocomplete="username"></label><label><span>Пароль</span><input name="pass" type="password" maxlength="64" autocomplete="current-password"></label>
-<button class="btn" data-a="login">Войти</button><button class="ghost" data-a="register">Создать аккаунт</button></div>
-<div class="in" hidden><p><span>В аккаунте с</span> <b class="since"></b></p><button class="ghost" data-a="logout">Выйти</button></div>
-<p class="msg" role="alert"></p><button class="ghost close">Закрыть</button></dialog>
+<dialog><button class="x close" aria-label="Закрыть">✕</button><div class="panel">
+<div class="mark"><svg width="62" height="56"><use href="#logo"/></svg><span><em>Delvia</em>Visuals</span></div>
+<p class="tagline">Аккаунт – вход в систему</p>
+<div class="out"><label><span>Имя пользователя</span><input name="nick" maxlength="16" autocomplete="username"></label><label><span>Пароль</span><input name="pass" type="password" maxlength="64" autocomplete="current-password"></label>
+<p class="forgot"><span>Забыли</span> <button class="link fp">пароль?</button></p>
+<button class="btn go" data-a="login"><i>✓</i><span>Авторизация</span></button>
+<p class="switch"><span class="q">У вас нет</span> <button class="link sw">аккаунта?</button></p></div>
+<div class="in" hidden><label class="avbox"><input type="file" accept="image/*" class="file"><span class="av big"><img alt=""><b></b></span><small>Сменить фото</small></label><h3 class="who">Профиль</h3><p><span>В аккаунте с</span> <b class="since"></b></p><label><span>О себе</span><input name="bio" maxlength="120"></label><p class="lbl">Цвет</p><div class="colors"></div><button class="btn save"><span>Сохранить</span></button><button class="ghost rm">Убрать фото</button><button class="ghost" data-a="logout">Выйти</button></div>
+<p class="msg" role="alert"></p></div></dialog>
 <script>
 const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const c=$('canvas'),g=c.getContext('2d'),sky=$('.sky');
@@ -197,25 +244,50 @@ document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
 document.querySelectorAll('.card').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',e.clientX-r.left+'px');el.style.setProperty('--my',e.clientY-r.top+'px')}));
 document.querySelectorAll('a.btn:not(.alt)').forEach(a=>a.onclick=e=>{const b=e.currentTarget,r=b.getBoundingClientRect(),s=document.createElement('span');s.className='ripple';s.style.left=e.clientX-r.left+'px';s.style.top=e.clientY-r.top+'px';b.append(s);setTimeout(()=>s.remove(),900);
 $('.toast').classList.add('show');setTimeout(()=>$('.toast').classList.remove('show'),2600)});
-const EN={"Клиент для Minecraft": "Client for Minecraft", "Визуалы, HUD и утилиты в одном клиенте. Настрой игру под себя и смотри на неё по-новому.": "Visuals, HUD and utilities in one client. Make the game yours and see it in a new way.", "Версии 1.21.4, 1.21.8, 1.21.11": "Versions 1.21.4, 1.21.8, 1.21.11", "Получить клиент": "Get the client", "Изучить модули": "Explore modules", "Онлайн": "Online", "Всего пользователей": "Total users", "Функций": "Features", "Особенности": "Highlights", "Настрой всё": "Set it all up", "под себя.": "your way.", "Лаунчер Delvia Visuals": "Delvia Visuals Launcher", "Версии, аккаунты, новости и настройки в одном окне.": "Versions, accounts, news and settings in one window.", "35 визуалов": "35 visuals", "China Hat, Trails, Target ESP, цветокоррекция, погода и атмосфера.": "China Hat, Trails, Target ESP, color correction, weather and atmosphere.", "25 элементов HUD": "25 HUD elements", "Зелья, кулдауны, кейбинды, инвентарь, компас и цель.": "Potions, cooldowns, keybinds, inventory, compass and target.", "11 утилит": "11 utilities", "Fullbright, Free Look, эмоции, свои звуки и режим стримера.": "Fullbright, Free Look, emotes, custom sounds and streamer mode.", "Скачать": "Download", "Лаунчер с визуалами, HUD и утилитами.": "A launcher with visuals, HUD and utilities.", "Система": "System", "Установка": "Installation", "1. Скачай лаунчер": "1. Download the launcher", "Нажми «Скачать», файл загрузится сразу.": "Press Download to get the file.", "2. Запусти файл": "2. Run the file", "Открой загруженный .exe на Windows.": "Open the downloaded .exe on Windows.", "3. Играй": "3. Play", "Нажми «Играть», меню в игре открывается правым Shift.": "Press Play. Right Shift opens the in-game menu.", "Новости": "News", "12 декабря 2026": "December 12, 2026", "Новое меню и значок Delvia Visuals": "New menu and Delvia Visuals icon", "Компактный интерфейс и плоский шрифт.": "Compact interface and flat font.", "Target ESP: новые режимы": "Target ESP: new modes", "Режимы Circle и Orbit.": "Circle and Orbit modes.", "Какие версии поддерживаются?": "Which versions are supported?", "Minecraft 1.21.4, 1.21.8 и 1.21.11.": "Minecraft 1.21.4, 1.21.8 and 1.21.11.", "Что нужно для запуска?": "What do I need?", "Windows и лаунчер Delvia Visuals.": "Windows and the Delvia Visuals launcher.", "Как установить?": "How do I install it?", "Скачай лаунчер, запусти файл и нажми «Играть».": "Download the launcher, run it and press Play.", "Как открыть меню?": "How do I open the menu?", "Нажми правый Shift в игре.": "Press Right Shift in game.", "Можно ли играть на серверах?": "Can I play on servers?", "Правила у серверов разные. Проверь их перед игрой: часть модулей может быть запрещена.": "Server rules differ. Check them first: some modules may be banned.", "Это официальный продукт Mojang?": "Is this an official Mojang product?", "Нет, Delvia Visuals не связан с Mojang и Microsoft.": "No, Delvia Visuals is not affiliated with Mojang or Microsoft.", "Визуалы, HUD и утилиты для Minecraft.": "Visuals, HUD and utilities for Minecraft.", "Клиент": "Client", "Наверх": "Back to top", "© 2026 Delvia Visuals, delvia.sun. Не связан с Mojang и Microsoft.": "© 2026 Delvia Visuals, delvia.sun. Not affiliated with Mojang or Microsoft.", "Открываю загрузку…": "Opening the download…", "Войти": "Sign in", "Профиль": "Profile", "Ник": "Nickname", "Пароль": "Password", "Создать аккаунт": "Create account", "Выйти": "Sign out", "Закрыть": "Close", "В аккаунте с": "Member since", "Ник: 3–16 букв, цифр или _. Пароль: от 6 символов.": "Nickname: 3–16 letters, digits or _. Password: 6+ characters.", "Этот ник уже занят.": "This nickname is taken.", "Неверный ник или пароль.": "Wrong nickname or password.", "Слишком много попыток, подожди минуту.": "Too many attempts, wait a minute.", "Вход заработает, когда сайт запущен через server.js.": "Sign-in works once the site runs through server.js."};
+const EN={"Имя пользователя":"Username","Аккаунт – вход в систему":"Account – sign in","Введите данные…":"Enter your name…","Введите пароль…":"Enter your password…","Забыли":"Forgot your","пароль?":"password?","У вас нет":"No","аккаунта?":"account yet?","Уже есть":"Already have an","аккаунт?":"account?","Авторизация":"Sign in","Регистрация":"Sign up","Восстановить пароль пока нельзя. Создай новый аккаунт.":"Password recovery is not available yet. Create a new account.","Клиент для Minecraft": "Client for Minecraft", "Визуалы, HUD и утилиты в одном визуале. Настрой игру под себя и смотри на неё по-новому.": "Visuals, HUD and utilities in one visual. Make the game yours and see it in a new way.", "Версии 1.21.4, 1.21.8, 1.21.11": "Versions 1.21.4, 1.21.8, 1.21.11", "Получить клиент": "Get the client", "Изучить модули": "Explore modules", "Онлайн": "Online", "Всего пользователей": "Total users", "Функций": "Features", "Особенности": "Highlights", "Настрой всё": "Set it all up", "под себя.": "your way.", "Лаунчер Delvia Visuals": "Delvia Visuals Launcher", "Версии, аккаунты, новости и настройки в одном окне.": "Versions, accounts, news and settings in one window.", "35 визуалов": "35 visuals", "China Hat, Trails, Target ESP, цветокоррекция, погода и атмосфера.": "China Hat, Trails, Target ESP, color correction, weather and atmosphere.", "25 элементов HUD": "25 HUD elements", "Зелья, кулдауны, кейбинды, инвентарь, компас и цель.": "Potions, cooldowns, keybinds, inventory, compass and target.", "11 утилит": "11 utilities", "Fullbright, Free Look, эмоции, свои звуки и режим стримера.": "Fullbright, Free Look, emotes, custom sounds and streamer mode.", "Скачать": "Download", "Лаунчер с визуалами, HUD и утилитами.": "A launcher with visuals, HUD and utilities.", "Система": "System", "Установка": "Installation", "1. Скачай лаунчер": "1. Download the launcher", "Нажми «Скачать», файл загрузится сразу.": "Press Download to get the file.", "2. Запусти файл": "2. Run the file", "Открой загруженный .exe на Windows.": "Open the downloaded .exe on Windows.", "3. Играй": "3. Play", "Нажми «Играть», меню в игре открывается правым Shift.": "Press Play. Right Shift opens the in-game menu.", "Новости": "News", "12 декабря 2026": "December 12, 2026", "Новое меню и значок Delvia Visuals": "New menu and Delvia Visuals icon", "Компактный интерфейс и плоский шрифт.": "Compact interface and flat font.", "Target ESP: новые режимы": "Target ESP: new modes", "Режимы Circle и Orbit.": "Circle and Orbit modes.", "Какие версии поддерживаются?": "Which versions are supported?", "Minecraft 1.21.4, 1.21.8 и 1.21.11.": "Minecraft 1.21.4, 1.21.8 and 1.21.11.", "Что нужно для запуска?": "What do I need?", "Windows и лаунчер Delvia Visuals.": "Windows and the Delvia Visuals launcher.", "Как установить?": "How do I install it?", "Скачай лаунчер, запусти файл и нажми «Играть».": "Download the launcher, run it and press Play.", "Как открыть меню?": "How do I open the menu?", "Нажми правый Shift в игре.": "Press Right Shift in game.", "Можно ли играть на серверах?": "Can I play on servers?", "Да, можно. Все функции разрешены.": "Yes, you can. All features are allowed.", "Это официальный продукт Mojang?": "Is this an official Mojang product?", "Нет, Delvia Visuals не связан с Mojang и Microsoft.": "No, Delvia Visuals is not affiliated with Mojang or Microsoft.", "Визуалы, HUD и утилиты для Minecraft.": "Visuals, HUD and utilities for Minecraft.", "Клиент": "Client", "Визуал": "Visual", "Наверх": "Back to top", "© 2026 Delvia Visuals, delvia.sun. Не связан с Mojang и Microsoft.": "© 2026 Delvia Visuals, delvia.sun. Not affiliated with Mojang or Microsoft.", "Открываю загрузку…": "Opening the download…", "Войти": "Sign in", "Профиль": "Profile", "Ник": "Nickname", "Пароль": "Password", "Создать аккаунт": "Create account", "Выйти": "Sign out", "Закрыть": "Close", "В аккаунте с": "Member since", "Ник: 3–16 букв, цифр или _. Пароль: от 6 символов.": "Nickname: 3–16 letters, digits or _. Password: 6+ characters.", "Этот ник уже занят.": "This nickname is taken.", "Неверный ник или пароль.": "Wrong nickname or password.", "Слишком много попыток, подожди минуту.": "Too many attempts, wait a minute.", "Вход заработает, когда сайт запущен через server.js.": "Sign-in works once the site runs through server.js.","Создай аккаунт":"Create an account","Твой профиль":"Your profile","О себе":"About you","Пара слов о себе…":"A few words about you…","Цвет":"Color","Сменить фото":"Change photo","Убрать фото":"Remove photo","Сохранить":"Save","Сохранено":"Saved","Не удалось сохранить профиль.":"Could not save the profile.","Не удалось открыть фото.":"Could not open the photo.","Нет связи с сервером.":"No connection to the server."};
 const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
-let lang=store.get('lang')=='en'?'en':'ru',me=null,token=store.get('token'),msg='';
+let lang=store.get('lang')=='en'?'en':'ru',me=null,token=store.get('token'),msg='',reg=true,dr={avatar:'',color:''};
+const COLORS=['#ffb03a','#ff6b6b','#5ec8ff','#7ee787','#c792ea','#ff8fd1'];
+$('.colors').innerHTML=COLORS.map(c=>`<button type="button" class="col" style="--c:${c}" data-c="${c}" aria-label="${c}"></button>`).join('');
+function setAv(el,u){el.style.setProperty('--c',u&&u.color||'#ffb03a');el.classList.toggle('has',!!(u&&u.avatar));const i=el.querySelector('img');if(u&&u.avatar){if(i.getAttribute('src')!==u.avatar)i.src=u.avatar}else i.removeAttribute('src');el.querySelector('b').textContent=u?u.nick[0].toUpperCase():'';if(el.classList.contains('sm'))el.style.display=u?'':'none'}
+function load(){dr={avatar:me.avatar||'',color:me.color||''};$('[name=bio]').value=me.bio||''}
 const tr=r=>lang=='en'&&EN[r]||r,nodes=[];
 {const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode()){const r=n.data.trim();if(EN[r]&&!n.parentNode.closest('script,.msg,.who'))nodes.push([n,n.data,r])}}
 const flags={ru:'<path fill="#fff" d="M0 0h24v6H0z"/><path fill="#1c57a5" d="M0 6h24v6H0z"/><path fill="#d52b1e" d="M0 12h24v6H0z"/>',en:'<path fill="#012169" d="M0 0h24v18H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 24 18M24 0 0 18"/><path stroke="#fff" stroke-width="6" d="M12 0v18M0 9h24"/><path stroke="#c8102e" stroke-width="3" d="M12 0v18M0 9h24"/>'};
 function paint(){document.documentElement.lang=lang;for(const[n,full,r]of nodes)n.data=full.replace(r,tr(r));
 $('.lang svg').innerHTML=flags[lang];$('.lang b').textContent=lang.toUpperCase();
-$('.login').textContent=me?me.nick:tr('Войти');$('.who').textContent=me?me.nick:tr('Профиль');
-$('dialog .out').hidden=!!me;$('dialog .in').hidden=!me;$('.since').textContent=me?new Date(me.created).toLocaleDateString(lang):'';$('.msg').textContent=msg&&tr(msg)}
+$('.ln').textContent=me?me.nick:tr('Войти');setAv($('.login .av'),me);$('.who').textContent=me?me.nick:tr('Профиль');
+$('.tagline').textContent=tr(me?'Твой профиль':reg?'Создай аккаунт':'Аккаунт – вход в систему');setAv($('.av.big'),me&&{nick:me.nick,avatar:dr.avatar,color:dr.color});
+document.querySelectorAll('.col').forEach(b=>b.classList.toggle('on',b.dataset.c==(dr.color||'#ffb03a')));$('.rm').style.display=me&&dr.avatar?'':'none';$('[name=bio]').placeholder=tr('Пара слов о себе…');
+$('dialog .out').hidden=!!me;$('dialog .in').hidden=!me;$('.since').textContent=me?new Date(me.created).toLocaleDateString(lang):'';$('.msg').textContent=msg&&tr(msg);
+$('.go span').textContent=tr(reg?'Регистрация':'Авторизация');$('.go').dataset.a=reg?'register':'login';$('.q').textContent=tr(reg?'Уже есть':'У вас нет');$('.sw').textContent=tr(reg?'аккаунт?':'аккаунта?');
+$('[name=nick]').placeholder=tr('Введите данные…');$('[name=pass]').placeholder=tr('Введите пароль…')}
 $('.lang').onclick=()=>{lang=lang=='ru'?'en':'ru';store.set('lang',lang);paint()};
-const ERR={bad:'Ник: 3–16 букв, цифр или _. Пароль: от 6 символов.',taken:'Этот ник уже занят.',wrong:'Неверный ник или пароль.',slow:'Слишком много попыток, подожди минуту.'};
+const ERR={banned:'Этот аккаунт заблокирован.',bad:'Ник: 3–16 букв, цифр или _. Пароль: от 6 символов.',taken:'Этот ник уже занят.',wrong:'Неверный ник или пароль.',slow:'Слишком много попыток, подожди минуту.'};
 async function api(a,body){const r=await fetch('api/'+a,{method:'POST',body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw d;return d}
-$('.login').onclick=()=>{msg='';paint();$('dialog').showModal()};$('.close').onclick=()=>$('dialog').close();
-document.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const a=b.dataset.a;msg='';
+const dlg=$('dialog');let closer;
+function shut(){if(!dlg.open||dlg.classList.contains('closing'))return;dlg.classList.add('closing');closer=setTimeout(()=>{dlg.close();dlg.classList.remove('closing')},calm?0:250)}
+$('.login').onclick=()=>{clearTimeout(closer);dlg.classList.remove('closing');msg='';reg=true;if(me)load();paint();dlg.showModal()};$('.close').onclick=shut;
+dlg.addEventListener('cancel',e=>{e.preventDefault();shut()});
+dlg.addEventListener('click',e=>{const r=dlg.getBoundingClientRect();if(e.target===dlg&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))shut()});
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const a=b.dataset.a,m=$('.msg');msg='';m.textContent='';m.classList.remove('shake');b.classList.add('wait');b.disabled=true;
 try{if(a=='logout'){await api(a,{token});me=token=null;store.set('token','')}
-else{const d=await api(a,{nick:$('[name=nick]').value.trim(),pass:$('[name=pass]').value});me=d.user;token=d.token;store.set('token',token);$('[name=pass]').value=''}}
-catch(e){msg=ERR[e.error]||'Вход заработает, когда сайт запущен через server.js.'}paint()});
-paint();if(token)api('me',{token}).then(d=>{me=d.user;paint()}).catch(()=>{});
+else{const d=await api(a,{nick:$('[name=nick]').value.trim(),pass:$('[name=pass]').value});me=d.user;token=d.token;store.set('token',token);load();$('[name=pass]').value=''}}
+catch(e){msg=ERR[e.error]||'Вход заработает, когда сайт запущен через server.js.'}b.classList.remove('wait');b.disabled=false;paint();if(msg){void m.offsetWidth;m.classList.add('shake')}});
+$('.sw').onclick=()=>{reg=!reg;msg='';paint()};
+$('.fp').onclick=()=>{msg='Восстановить пароль пока нельзя. Создай новый аккаунт.';paint()};
+document.querySelectorAll('dialog .out input').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter')$('.go').click()});
+// профиль: фото, цвет, «о себе»
+const pic=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const s=Math.min(i.width,i.height),cv=document.createElement('canvas');cv.width=cv.height=160;cv.getContext('2d').drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,160,160);URL.revokeObjectURL(u);ok(cv.toDataURL('image/jpeg',.82))};i.onerror=()=>{URL.revokeObjectURL(u);no()};i.src=u});
+async function save(){const m=$('.msg'),b=$('.save');msg='';m.classList.remove('shake');b.disabled=true;
+try{const d=await api('profile',{token,avatar:dr.avatar,color:dr.color,bio:$('[name=bio]').value.trim()});me=d.user;load();msg='Сохранено'}
+catch(e){if(e.error=='wrong'){me=token=null;store.set('token','')}msg=e.error=='wrong'?ERR.wrong:e.error=='bad'?'Не удалось сохранить профиль.':'Нет связи с сервером.'}
+b.disabled=false;paint();if(msg!='Сохранено'){void m.offsetWidth;m.classList.add('shake')}}
+$('.file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{dr.avatar=await pic(f)}catch{msg='Не удалось открыть фото.';paint();return}paint();save()};
+$('.rm').onclick=()=>{dr.avatar='';paint();save()};
+$('.colors').onclick=e=>{const b=e.target.closest('.col');if(b){dr.color=b.dataset.c;paint();save()}};
+$('.save').onclick=save;$('[name=bio]').onkeydown=e=>{if(e.key==='Enter')save()};
+paint();if(token)api('me',{token}).then(d=>{me=d.user;load();paint()}).catch(()=>{});
 // Настоящая статистика: работает, когда сайт запущен через server.js
 function count(el,to){const from=+el.dataset.v||0,t0=performance.now();el.dataset.v=to;
 (function step(t){const p=calm?1:Math.min(Math.max(t-t0,0)/1400,1);el.textContent=Math.round(from+(to-from)*(1-(1-p)**3)).toLocaleString('ru-RU');if(p<1)requestAnimationFrame(step)})(t0)}
@@ -224,6 +296,118 @@ if(!id){id=Date.now().toString(36)+R().toString(36).slice(2,10);try{localStorage
 async function stats(){if(!location.protocol.startsWith('http'))return;
 try{const r=await fetch('api/stats?id='+id);if(!r.ok)return;const d=await r.json();count($('#online'),d.online);count($('#total'),d.total)}catch{}}
 stats();setInterval(stats,15000);
+</script>
+<style>
+.home{display:none}.brand svg{width:44px;height:40px}header nav{gap:8px!important;padding:10px!important}.lang{margin-left:auto;height:34px}.lang b{display:none}
+.login.me{padding:0;background:none;border:0}.login.me .ln{display:none}.login.me .av{display:grid!important;width:32px;height:32px}
+.ib{font:600 13px Inter,sans-serif;min-width:34px;height:34px;padding:0 8px;border-radius:10px;border:1px solid #ffffff14;background:#ffffff08;color:var(--text);white-space:nowrap}nav>*{flex-shrink:0}
+.hero{padding:64px 0 44px;gap:17px}.hero h1{font-size:clamp(32px,10vw,76px)}.hero p{font-size:15.5px}
+button{cursor:pointer;transition:transform .2s,background-color .2s,border-color .2s}button:active{transform:scale(.96)}
+#dd{position:absolute;right:18px;top:calc(100% + 8px);width:min(280px,calc(100vw - 36px));max-height:72vh;overflow:auto;padding:6px;background:#17100af7;border:1px solid #ffffff14;border-radius:16px;animation:up .25s var(--ease)}
+#dd .two{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #ffffff12;margin-top:4px;padding-top:4px}#dd .two .item{font-size:12px;gap:7px;color:var(--mute)}
+.item{display:flex;align-items:center;gap:11px;width:100%;padding:9px 10px;border:0;border-radius:10px;background:none;color:var(--text);font:500 13.5px Inter,sans-serif;text-align:left}.item:hover{background:#ffffff0a}.item b{color:var(--sun)}
+.ic{display:inline-flex;flex:none;color:var(--sun)}.ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#page{max-width:560px;padding-top:26px;padding-bottom:60px;font-size:14px;animation:up .3s var(--ease)}#page h2{display:flex;gap:10px;align-items:center;font-size:20px;margin:0 0 6px}#page h3{font-size:15px;margin:0 0 4px}
+.mut{color:var(--mute);font-size:13px;margin:0 0 14px}.ptabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:18px}.ptabs button{white-space:nowrap;padding:9px 13px;border-radius:10px;border:1px solid #ffffff0f;background:none;color:var(--mute);font:500 13px Inter,sans-serif}.ptabs .on{background:#ffb03a1f;border-color:transparent;color:var(--sun)}
+.box{background:#17100a;border:1px solid #ffffff0f;border-radius:16px;padding:16px;margin-bottom:12px}.money{font:700 38px Inter,sans-serif;margin:12px 0}
+.wal{background:linear-gradient(150deg,#17100a 45%,#4a2c0c)}.half{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.half>div{border:1px solid #ffffff0f;border-radius:12px;padding:10px 12px;background:#0b070480}.half b{display:block;font-size:16px}
+#page .btn{display:block;width:100%;border:0;margin-top:10px;padding:11px;font-size:14px;color:#1c1005;text-align:center}
+#page input,#page textarea{width:100%;box-sizing:border-box;margin:5px 0 10px;padding:11px 12px;border-radius:11px;border:1px solid #ffffff14;background:#0b0704;color:var(--text);font:16px Inter,sans-serif}
+.tx{display:flex;align-items:center;gap:12px;padding:9px 0}.tx>.ic{padding:10px;border-radius:12px;background:#ffffff08}.tx div{flex:1}.tx small{display:block;color:var(--mute)}.tx>b{text-align:right}.plus{color:#8fe08f}
+.pav{display:grid;place-items:center;flex:none;overflow:hidden;width:44px;height:44px;border-radius:14px;background:var(--c);color:#1c1005;font-weight:800}.pav img{width:100%;height:100%;object-fit:cover}.pav.xl{width:88px;height:88px;border-radius:24px;font-size:32px}
+.who2{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-weight:700;font-size:16px}
+.ph{position:relative;display:inline-block;margin:6px 0 14px}.ph label{position:absolute;right:-6px;bottom:-4px;padding:7px;border-radius:11px;background:var(--sun);cursor:pointer}.ph label .ic{color:#1c1005}
+.dots{display:flex;gap:10px;margin:8px 0}.dots button{width:28px;height:28px;border-radius:50%;border:2px solid transparent;background:var(--c)}.dots .on{border-color:#fff}
+.gifts{display:flex;justify-content:center;gap:12px;margin:14px 0}.gift{width:76px;height:76px;border-radius:16px;border:1px solid #ffb03a38;background:#0b0704}.gift .ic svg{width:34px;height:34px;stroke-width:1.3}.gift:disabled{cursor:default}.gift.done{opacity:.3}.shake{animation:shake .6s}
+#note{position:fixed;left:50%;bottom:24px;z-index:20;translate:-50% 0;padding:10px 16px;border-radius:12px;background:#2a1a0c;border:1px solid #ffb03a55;font-size:13px;width:max-content;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .25s}#note.on{opacity:1}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}@keyframes shake{25%,75%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@media(max-width:380px){header nav{gap:5px!important;padding:8px!important}.brand svg{width:32px;height:29px}}
+@media(prefers-reduced-motion:reduce){#page,#dd,.shake{animation:none}}
+</style>
+<div id="note" role="status"></div>
+<script>
+(()=>{const nav=$('header nav'),main=$('main'),page=$('#page'),dd=$('#dd'),note=$('#note');
+const el=(tag,cls,text,fn)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;if(fn)e.onclick=fn;return e};
+const add=(p,...c)=>(p.append(...c),p);
+const I={home:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',shop:'M4 9l2-5h12l2 5H4zM5 9v11h14V9M10 20v-5h4v5',wallet:'M4 6h14v3M4 6v13h16V9H4M15 14h2',gift:'M4 9h16v3H4zM6 12v8h12v-8M12 9v11M12 9C8 9 7 5 9.500 5S12 9 12 9s0-4 2.500-4S16 9 12 9',down:'M12 4v10M8 10l4 4 4-4M5 19h14',user:'M12 12a4 4 0 100-8 4 4 0 000 8M5 20c1-6 13-6 14 0',gear:'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4',out:'M10 4H5v16h5M14 8l4 4-4 4M18 12H9',cam:'M4 8h4l1.500-2h5L16 8h4v11H4zM12 16a3 3 0 100-6 3 3 0 000 6',box:'M5 8l7-4 7 4v8l-7 4-7-4zM5 8l7 4 7-4M12 12v8'};
+const ico=n=>{const s=el('i','ic');s.innerHTML=`<svg viewBox="0 0 24 24"><path d="${I[n]}"/></svg>`;return s};
+let timer,acc=null,seq=0;
+const toast=t=>{note.textContent=t;note.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>note.classList.remove('on'),2200)};
+const soon=n=>toast(n+': в разработке');
+const rub=n=>(+n||0).toLocaleString('ru-RU')+' ₽';
+const coin=el('button','ib','',()=>go('wallet'));nav.insertBefore(coin,$('.login'));
+const call=async(a,b={})=>{acc=await api(a,{token,...b});coin.textContent=rub(acc.balance)};
+const go=p=>{dd.hidden=true;const h=p?'#p-'+p:'#top';if(location.hash===h)render();else location.hash=h};
+const item=(icon,name,fn,extra)=>{const b=add(el('button','item',null,fn),ico(icon),el('span',null,name));if(extra!=null)b.append(el('b',null,extra));return b};
+const av=(u,cls='')=>{const a=el('span','pav '+cls,(u.name||u.nick)[0].toUpperCase());a.style.setProperty('--c',u.color||'#ffb03a');if(u.avatar){const i=el('img');i.src=u.avatar;i.alt='';a.textContent='';a.append(i)}return a};
+const logout=async()=>{dd.hidden=true;try{await api('logout',{token})}catch{}me=token=null;store.set('token','');paint();go('')};
+function drop(kind){if(!dd.hidden&&dd.dataset.k===kind){dd.hidden=true;return}dd.hidden=true;dd.textContent='';dd.dataset.k=kind;
+ const bal=acc?rub(acc.balance):'';
+ if(kind==='user')add(dd,item('user','Мой профиль:',()=>go('profile'),me.nick),item('wallet','Мой кошелёк',()=>go('wallet'),bal),item('shop','Мой аккаунт продавца',()=>soon('Аккаунт продавца')),item('gear','Настройки',()=>go('settings')),item('out','Выйти из аккаунта',logout));
+ else{add(dd,item('home','Домашняя страница',()=>go('')),item('shop','Магазин',()=>go('shop')),item('box','Торговая площадка',()=>soon('Торговая площадка')),item('wallet','Мой кошелёк',()=>go('wallet'),bal),item('gift','Ежедневный бонус',()=>go('bonus')),item('down','Скачать клиент',()=>{dd.hidden=true;location.hash='versions'}),item('user','Мой профиль',()=>go('profile')),item('gear','Настройки',()=>go('settings')));
+  const two=el('div','two');['Мои друзья','Инвентарь','Скины','Мои товары','Конфиги в облаке','Рефералка','Контент','Лаунчер'].forEach(n=>two.append(el('button','item',n,()=>soon(n))));dd.append(two)}
+ dd.hidden=false}
+const openAuth=$('.login').onclick;$('.login').onclick=()=>me?drop('user'):openAuth();
+const burger=el('button','ib','☰',()=>drop('menu'));burger.setAttribute('aria-label','Меню');nav.append(burger);
+const opb=el('button','ib','OP',()=>go('op'));opb.hidden=true;nav.prepend(opb);
+document.addEventListener('click',e=>{if(!e.target.closest('#dd,header nav'))dd.hidden=true});
+const head=(icon,title,text)=>add(page,add(el('h2'),ico(icon),el('span',null,title)),el('p','mut',text));
+const tabs=(list,cur)=>{const t=el('div','ptabs');list.forEach(([k,n])=>t.append(el('button',k===cur?'on':'',n,()=>go(k))));page.append(t)};
+const WT=[['wallet','Мой баланс'],['history','История операций'],['buys','Мои покупки']],ST=[['settings','Основное'],['privacy','Приватность'],['security','Безопасность']];
+const field=(box,label,value,type)=>{const i=el(type==='area'?'textarea':'input');if(type&&type!=='area')i.type=type;i.value=value||'';box.append(add(el('label',null,label),i));return i};
+const half=(a,av_,b,bv)=>add(el('div','half'),add(el('div',null,a),el('b',null,av_)),add(el('div',null,b),el('b',null,bv)));
+const tx=t=>add(el('div','tx'),ico(t.title.includes('подар')?'gift':'wallet'),add(el('div',null,t.title),el('small',null,t.note)),add(el('b',t.sum>0?'plus':'',(t.sum>0?'+':'')+rub(t.sum)),el('small',null,new Date(t.t).toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'}))));
+const sums=l=>l.reduce((s,t)=>(t.sum>0?s[0]+=t.sum:s[1]-=t.sum,s),[0,0]);
+const hist=async()=>(await api('history',{token})).list;
+const saveProfile=async patch=>{const d=await api('profile',{token,avatar:me.avatar,color:me.color,bio:me.bio,name:me.name,...patch});me=d.user;load();paint()};
+const P={
+ async wallet(n){head('wallet','Мой кошелёк','Баланс, пополнение и все операции в одном месте.');tabs(WT,'wallet');
+  const card=el('div','box wal'),num=el('div','money',acc?rub(acc.balance):'…'),io=el('div'),last=el('div','box');
+  add(page,add(el('div','who2'),av(me),el('span',null,me.name||me.nick)),add(card,el('div','mut','Текущий баланс'),num,io,el('button','btn','Пополнить',()=>soon('Пополнение картой'))),last);
+  const [l]=await Promise.all([hist(),call('account')]);if(n!==seq)return;const [a,b]=sums(l);num.textContent=rub(acc.balance);io.append(half('Получено',rub(a),'Потрачено',rub(b)));
+  add(last,el('h3',null,'Последние операции'),...(l.length?l.slice(0,3).map(tx):[el('p','mut','Пока пусто. Открой подарок в ежедневном бонусе.')]),el('button','btn','Смотреть все операции',()=>go('history')))},
+ async history(n){head('wallet','История операций','Зачисления и списания по твоему счёту.');tabs(WT,'history');
+  const q=el('input');q.placeholder='Поиск';const io=el('div'),f=el('div','ptabs'),list=el('div','box');add(page,q,io,f,list);
+  const l=await hist();if(n!==seq)return;const [a,b]=sums(l);io.append(half('Потрачено',rub(b),'Получено',rub(a)));let kind=0;
+  const show=()=>{list.textContent='';let day='';l.filter(t=>t.sum*kind>=0&&(t.title+t.note).toLowerCase().includes(q.value.toLowerCase())).forEach(t=>{const d=new Date(t.t).toLocaleDateString('ru',{day:'numeric',month:'long'});if(d!==day)list.append(el('h3',null,day=d));list.append(tx(t))});if(!day)list.append(el('p','mut','Операций нет.'))};
+  [['Все',0],['Зачисления',1],['Списания',-1]].forEach(([name,k])=>{const x=el('button',k?'':'on',name,()=>{kind=k;[...f.children].forEach(c=>c.classList.toggle('on',c===x));show()});f.append(x)});q.oninput=show;show()},
+ buys(){head('wallet','Мои покупки','Всё, что ты купил за рубли.');tabs(WT,'buys');add(page,add(el('div','box'),el('p','mut','Покупок пока нет.'),el('button','btn','Открыть магазин',()=>go('shop'))))},
+ shop(){head('shop','Магазин косметики','Покупки откроются позже.');[['Плащ «Комета»',149],['Крылья «Закат»',249],['Нимб «Орбита»',99]].forEach(([name,c])=>page.append(add(el('div','box tx'),ico('box'),add(el('div',null,name),el('small',null,'в разработке')),el('button','ib',rub(c),()=>soon(name)))))},
+ async bonus(n){head('gift','Ежедневный бонус','Выбери один подарок. Бесплатно раз в 24 часа.');const box=el('div','box');page.append(box);
+  await call('account');if(n!==seq)return;const draw=win=>{box.textContent='';const m=Math.ceil(acc.wait/60),g=el('div','gifts');
+   for(let i=0;i<3;i++){const b=el('button',acc.mask>>i&1?'gift done':'gift',null,async()=>{g.childNodes.forEach(x=>x.disabled=true);b.classList.add('shake');try{await Promise.all([call('gift',{i}),new Promise(r=>setTimeout(r,600))]);draw(acc.win)}catch{toast('Нет связи с сервером');draw()}});b.append(ico('gift'));b.setAttribute('aria-label','Подарок '+(i+1));b.disabled=!!(m||acc.mask>>i&1);g.append(b)}
+   add(box,el('h3',null,win?'Тебе выпало '+rub(win):'Склад наград'),g,el('p','mut',m?'Следующий подарок через '+(m/60|0)+' ч '+m%60+' мин.':'Открой все три в разные дни, и набор обновится.'))};draw()},
+ profile(){const role=acc&&acc.owner?'Владелец':acc&&acc.op?'Админ':'Игрок';add(page,add(el('div','box'),av(me,'xl'),el('h2',null,me.name||me.nick),el('p','mut','@'+me.nick+', '+role),el('p',null,me.bio||'Пока без описания.'),el('p','mut','В аккаунте с '+new Date(me.created).toLocaleDateString('ru')),el('button','btn','Настроить профиль',()=>go('settings'))))},
+ settings(){head('gear','Настройки профиля','Аватар, ник и описание.');tabs(ST,'settings');const box=el('div','box'),ph=el('div','ph'),file=el('input'),lab=el('label');let pa=av(me,'xl'),color=me.color;
+  file.type='file';file.accept='image/*';file.hidden=true;add(lab,ico('cam'),file);add(ph,pa,lab);
+  file.onchange=async()=>{if(!file.files[0])return;try{await saveProfile({avatar:await pic(file.files[0])});const x=av(me,'xl');pa.replaceWith(x);pa=x;toast('Фото сохранено')}catch{toast('Не удалось сохранить фото')}};
+  add(box,el('h3',null,'Аватар и никнейм'),ph,el('br'));const name=field(box,'Отображаемый ник',me.name||me.nick);name.maxLength=24;const tag=field(box,'Тег профиля (им ты входишь)','@'+me.nick);tag.readOnly=true;const bio=field(box,'О себе',me.bio,'area');bio.maxLength=120;
+  const dots=el('div','dots');COLORS.forEach(c=>{const d=el('button',c===(color||'#ffb03a')?'on':'',null,()=>{color=c;[...dots.children].forEach(x=>x.classList.toggle('on',x===d))});d.style.setProperty('--c',c);d.setAttribute('aria-label',c);dots.append(d)});
+  add(box,dots,el('button','btn','Сохранить',async()=>{try{await saveProfile({name:name.value,bio:bio.value,color});go('');toast('Профиль сохранён')}catch{toast('Не удалось сохранить')}}));
+  const key=el('div','box');field(key,'Активация ключа','').placeholder='XXXX-XXXX-XXXX-XXXX';key.append(el('button','btn','Активировать',()=>soon('Активация ключей')));add(page,box,key)},
+ privacy(){head('gear','Настройки профиля','Кто что видит.');tabs(ST,'privacy');add(page,add(el('div','box'),el('p','mut','Настройки приватности в разработке.')))},
+ security(){head('gear','Настройки профиля','Пароль аккаунта.');tabs(ST,'security');const box=el('div','box'),old=field(box,'Старый пароль','','password'),pass=field(box,'Новый пароль (от 6 символов)','','password');
+  box.append(el('button','btn','Сменить пароль',async()=>{try{await api('password',{token,old:old.value,pass:pass.value});old.value=pass.value='';toast('Пароль изменён')}catch(e){toast(e.error==='old'?'Старый пароль неверный':'Не получилось изменить пароль')}}));page.append(box)},
+ async op(n){await call('account');if(n!==seq)return;if(!acc.op)return go('');head('user','OP-панель','Поиск игроков и управление.');const q=el('input'),list=el('div','box');q.placeholder='Найти по нику';add(page,q,list);let k=0;
+  const card=u=>{page.textContent='';const flag=async(a,key)=>{try{await api(a,{token,nick:u.nick,on:!u[key]});u[key]=!u[key];card(u)}catch{toast('Не получилось')}};
+   const box=add(el('div','box'),av(u,'xl'),el('h2',null,u.name||u.nick),el('p','mut','@'+u.nick+(u.banned?', забанен':u.admin?', админ':'')),el('p',null,u.bio),el('p',null,'Баланс: '+rub(u.balance)));
+   if(acc.owner){const s=field(box,'Сумма (минус списывает)','','number');box.append(el('button','btn','Выдать баланс',async()=>{try{u.balance=(await api('opgive',{token,nick:u.nick,sum:+s.value})).balance;card(u);call('account')}catch{toast('Нужно целое число до 100000')}}))}
+   if(!u.owner){if(acc.owner)box.append(el('button','btn',u.admin?'Снять админа':'Назначить админом',()=>flag('opadmin','admin')));if(acc.owner||!u.admin){let sure=u.banned;const b=el('button','btn',u.banned?'Разбанить':'Забанить',()=>{if(!sure){sure=true;b.textContent='Точно забанить? Нажми ещё раз';return}flag('opban','banned')});box.append(b)}}
+   add(page,box,el('button','btn','Назад к поиску',()=>go('op')))};
+  const find=async()=>{const my=++k,d=await api('opfind',{token,q:q.value.trim()});if(my!==k)return;list.textContent='';d.list.forEach(u=>list.append(add(el('button','item',null,()=>card(u)),av(u),el('span',null,u.nick),el('b',null,rub(u.balance)))));if(!d.list.length)list.append(el('p','mut','Никого не нашли.'))};q.oninput=find;await find()}
+};
+async function render(){const n=++seq,h=location.hash,p=h.startsWith('#p-')?h.slice(3):'';dd.hidden=true;main.hidden=!!p;page.hidden=!p;page.textContent='';
+ if(!p){if(h.length>1)document.getElementById(h.slice(1))?.scrollIntoView();return}
+ scrollTo(0,0);
+ if(!me){add(page,el('p','mut',token?'Загрузка…':'Войди в аккаунт, чтобы открыть эту страницу.'));if(!token)page.append(el('button','btn','Войти',openAuth));return}
+ try{await (P[p]||P.profile)(n)}catch{if(n===seq)page.append(el('p','mut','Нет связи с сервером. Обнови страницу.'))}}
+addEventListener('hashchange',render);
+let last,had;
+const sync=async()=>{$('.login').classList.toggle('me',!!me);coin.hidden=!me;if(token!==last){last=token;acc=null;coin.textContent='…';opb.hidden=true;if(token)try{await call('account');opb.hidden=!acc.op}catch(e){if(e.error==='wrong'){me=token=null;store.set('token','');paint()}else last=null}}
+ if(!!me!==had){had=!!me;render()}};
+const old=paint;paint=()=>{old();sync()};sync();
+const btn=$('.go'),login=btn.onclick;btn.onclick=async()=>{await login.call(btn);if(me)shut()};
+})();
 </script>
 </body>
 </html>
